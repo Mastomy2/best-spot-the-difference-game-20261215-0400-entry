@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p id="tagline">Spot the difference &middot; two pictures, seven secrets</p>
+      </div>
+    </div>
+    <nav id="level-tabs" aria-label="Levels"></nav>
+    <div id="top-actions">
+      <button id="btn-sound" type="button" title="Sound on/off (M)">Sound: On</button>
+      <button id="btn-pause" type="button" title="Pause (P)">Pause</button>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-box" id="hud-level">
+      <span class="hud-label">Scene</span>
+      <span class="hud-value" id="level-name">Lantern Harbor</span>
+    </div>
+    <div class="hud-box" id="hud-remaining">
+      <span class="hud-label">Differences left</span>
+      <span class="hud-value"><strong id="remain-count">7</strong><span id="remain-dots" aria-hidden="true"></span></span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">Time</span>
+      <span class="hud-value" id="timer">3:00</span>
+      <span id="time-bar"><span id="time-fill"></span></span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">Score</span>
+      <span class="hud-value" id="score">0</span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">Combo</span>
+      <span class="hud-value" id="combo">&times;1</span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">Mistakes</span>
+      <span class="hud-value" id="mistakes">0</span>
+    </div>
+    <button id="btn-hint" type="button" title="Reveal a hint ring (H)">Hint <span id="hint-count">3</span></button>
+    <button id="btn-restart" type="button" title="Restart scene (R)">Restart</button>
+  </section>
+
+  <main id="stage">
+    <figure class="panel" id="panel-left">
+      <figcaption><span class="panel-tag">Original</span><span class="panel-sub">click a difference</span></figcaption>
+      <div class="canvas-holder"><canvas id="canvas-left" width="1200" height="1000"></canvas></div>
+    </figure>
+    <div id="versus" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel" id="panel-right">
+      <figcaption><span class="panel-tag alt">Twin</span><span class="panel-sub">or click here instead</span></figcaption>
+      <div class="canvas-holder"><canvas id="canvas-right" width="1200" height="1000"></canvas></div>
+    </figure>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <p id="overlay-kicker">Scene complete</p>
+        <h2 id="overlay-title">Every secret found</h2>
+        <p id="overlay-body"></p>
+        <div id="overlay-stats"></div>
+        <div id="overlay-actions">
+          <button id="btn-next" type="button">Next scene</button>
+          <button id="btn-replay" type="button">Replay scene</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="controls-bar">
+    <span><kbd>Mouse</kbd> click either picture</span>
+    <span><kbd>&larr;&uarr;&darr;&rarr;</kbd> move crosshair</span>
+    <span><kbd>Enter</kbd> mark spot</span>
+    <span><kbd>H</kbd> hint</span>
+    <span><kbd>R</kbd> restart</span>
+    <span><kbd>P</kbd> pause</span>
+    <span class="spacer"></span>
+    <span id="found-list-label">Found:</span>
+    <span id="found-list">nothing yet — trust your eyes</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
